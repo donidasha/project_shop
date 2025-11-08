@@ -1,0 +1,36 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/styles_shopping_cart.css' %}">
+    <title>Shopping Cart</title>
+    
+</head>
+<body>
+    <div class="cart-container">
+        {% for item in cart_items %}
+        <form method='post'>
+                {%csrf_token%}
+        <div class="cart-item">
+            
+            <img src="/media/{{item.item.image}}" alt="Product Image">
+            <div class="cart-item-info">
+                <div class="cart-item-title">{{item.item.name}}</div>
+                <div class="cart-item-quantity">
+                    <button class="quantity-button" type='submit' name="qt-{{item.id}}" value="{{item.quantity|add:'-1'}}">-</button>
+                    <input type="text" value={{item.quantity}}>
+                    <button class="quantity-button" type='submit' name="qt-{{item.id}}" value="{{item.quantity|add:'1'}}">+</button>
+                </div>
+            </div>
+            <div class="cart-item-price">{{item.item.price}}</div>
+            
+        </div>
+        </form>
+        {%endfor%}
+        <div class="cart-total">{{total}}</div>
+            <button class="order-button">Order</button>
+            </div>
+</body>
+</html>

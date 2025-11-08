@@ -1,0 +1,30 @@
+<header>
+    {% comment %} <h1>Свежая выпечка каждый день — прямо к вашему столу</h1>
+    <nav>
+            <a href="/">Главная</a>
+            <a href="/items">Товары</a>
+            <a href="/contacts">Контакты</a>
+            <a href="/about">О проекте</a>
+        </nav> {% endcomment %}
+        <p>
+            <form id="logout-form" method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                {% if user.is_authenticated %}
+                Привет, <strong>{{user.get_username }}</strong>!
+
+                <button type="submit">Выйти</button>
+
+                {% else %}
+                Привет, <strong>Гость</strong>!
+                <a href="{% url 'login' %}?next={{ request.path }}"><button type="button">Войти</button></a>
+                {%endif%}
+            </form>
+        </p>
+        <div class="container">
+            <h1>Выпечка</h1>
+            <nav>
+                <a href="#" rel="noopener noreferrer">Профиль</a>
+                <a href="#" rel="noopener noreferrer">Корзина</a>
+            </nav>
+        </div>
+    </header>
